@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+body {
+  background-color: #f5f5f7; /* Apple's signature off-white background */
+  color: #1d1d1f; /* Apple's signature deep gray/black text */
+  -webkit-font-smoothing: antialiased; /* This makes the font look incredibly crisp */
+  -moz-osx-font-smoothing: grayscale;
+}
