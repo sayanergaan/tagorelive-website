@@ -1,3 +1,4 @@
+import Link from 'next/link'; // Make sure this is at the top of your Footer file
 export default function Footer() {
     return (
         <footer className="border-t border-gray-200 bg-[#f5f5f7] mt-auto">
@@ -6,6 +7,9 @@ export default function Footer() {
                 <div className="text-gray-400 text-xs font-semibold tracking-wider uppercase">
                     © {new Date().getFullYear()} TagoreLive. All rights reserved.
                 </div>
+                <Link href="/privacy" className="text-sm hover:underline">
+                    Privacy Policy
+                </Link>
 
                 {/* Replace the # with your actual links later! */}
                 <div className="flex space-x-6 text-sm font-medium text-gray-500">

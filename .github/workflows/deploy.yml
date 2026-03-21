@@ -1,0 +1,44 @@
+name: Automated cPanel Deployment
+
+on:
+  push:
+    branches:
+      - main # (Change this to 'master' if your main branch is called master)
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Build Next.js App
+        run: npm run build
+
+      - name: Prepare Files for Upload
+        run: |
+          mkdir deploy_folder
+          cp -r .next deploy_folder/
+          cp -r public deploy_folder/
+          cp server.js deploy_folder/
+          cp package.json deploy_folder/
+          cp package-lock.json deploy_folder/
+          mkdir -p deploy_folder/tmp
+          touch deploy_folder/tmp/restart.txt
+
+      - name: Sync to cPanel via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./deploy_folder/

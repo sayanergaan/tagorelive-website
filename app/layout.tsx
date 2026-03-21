@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import  type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import { GoogleAnalytics } from '@next/third-parties/google';
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -27,6 +28,9 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en">
+        <head>
+            <meta name="google-adsense-account" content="ca-pub-1340143821874542"/>
+        </head>
         <body className={`${inter.className} min-h-screen flex flex-col`}>
 
         <Navbar />
@@ -37,6 +41,9 @@ export default function RootLayout({
         </div>
 
         <Footer />
+
+        {/* Google Analytics Script */}
+        <GoogleAnalytics gaId="G-D1DW85LNYC" />
 
         </body>
         </html>
