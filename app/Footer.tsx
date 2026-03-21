@@ -13,9 +13,9 @@ export default function Footer() {
 
                 {/* Replace the # with your actual links later! */}
                 <div className="flex space-x-6 text-sm font-medium text-gray-500">
-                    <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">YouTube</a>
-                    <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">Instagram</a>
-                    <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">Facebook</a>
+                    <a href="https://www.youtube.com/@tagorelive" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">YouTube</a>
+                    <a href="https://www.instagram.com/sayanbsings" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">Instagram</a>
+                    <a href="https://www.facebook.com/sayanbsings" target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">Facebook</a>
                 </div>
 
             </div>
